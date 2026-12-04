@@ -3,8 +3,10 @@
 Spot short-lived particles in 100,000 CERN collisions. Explore the J/ψ, Upsilon and Z peaks by comparing the masses of muon pairs. [Open Mass Peaks](https://coolcode.ca/masspeaks/).
 
 <!-- coolcode:guide -->
-Open [the J/ψ peak](https://coolcode.ca/masspeaks/?view=psi) and tap a neighbouring bar. From 2.90 to under 3.00 GeV/c² there are 1,081 opposite-charge pairs. The next interval jumps to 4,512 while same-charge pairs fall from 594 to 558. Try [Upsilon](https://coolcode.ca/masspeaks/?view=ups) or [the Z boson](https://coolcode.ca/masspeaks/?view=z) to see subtler peaks. The chart link preserves the selected interval and scale.
+Open the J/ψ peak and tap a neighbouring bar. From 2.90 to under 3.00 GeV/c² there are 1,081 opposite-charge pairs. The next interval jumps to 4,512 while same-charge pairs fall from 594 to 558. Try Upsilon or the Z boson to see subtler peaks. The chart link preserves the selected interval and scale.
 <!-- /coolcode:guide -->
+
+Explore [J/ψ](https://coolcode.ca/masspeaks/?view=psi), [Upsilon](https://coolcode.ca/masspeaks/?view=ups), [the Z boson](https://coolcode.ca/masspeaks/?view=z) or [two peaks together](https://coolcode.ca/masspeaks/?view=low).
 
 ## Reading the chart
 
