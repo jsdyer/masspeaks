@@ -1,16 +1,45 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Muon Pair Mass Spectrum Explorer · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Mass Peaks · Explore CERN collision data with muon pairs</title>
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/masspeaks/">
+<meta property="og:title" content="Mass Peaks · Find particles in CERN collision data">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://coolcode.ca/masspeaks/">
+<meta property="og:type" content="website">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p class="lead">Each event in this sample contains a pair of particles called muons. The spike near 3.1 GeV/c² is a clue that some pairs came from a J/ψ particle. Choose a mass interval to compare the counts.</p><p class="meta" id="meta"></p>
+<main id="main"><h1>{{TITLE}}</h1><p class="lead">How do you find a particle that vanishes almost as soon as it forms? Look at what it leaves behind. In these 100,000 CERN collisions, scientists measured pairs of muons, heavier cousins of the electron. Their energy and motion give us a mass for each pair. A spike at one mass can reveal the particle that produced them.</p>
+<nav id="discoveries" aria-label="Explore a particle peak">
+<a href="?view=psi#explore" data-view="psi">Find the sharp spike<small>J/ψ · near 3.1</small></a>
+<a href="?view=ups#explore" data-view="ups">Spot a smaller bump<small>Upsilon · near 9.5</small></a>
+<a href="?view=z#explore" data-view="z">Look for a broad peak<small>Z boson · near 91</small></a>
+<a href="?view=low#explore" data-view="low">See two peaks together<small>Zoom out · 2 to 12</small></a>
+</nav>
 <p id="loading" role="status">Loading the published records…</p><noscript>Enable JavaScript to explore the records. The source guide links the datasets.</noscript>
-<section aria-labelledby="interval-title"><h2 id="interval-title">Compare muon pairs</h2>
-<label>Inspect a mass interval (GeV/c²) <select id="bin"></select></label><p class="finding" id="result" aria-live="polite"></p>
-<div class="controls"><label>Mass range<select id="window"></select></label><label>Bin width<select id="width"></select></label><label>Charge selection<select id="charge"></select></label><label>Vertical scale<select id="scale"></select></label></div>
-<h3>Muon pairs by mass</h3><p class="legend"><span id="legend-opposite">Opposite charge</span><span id="legend-same">Same charge</span></p>
-<canvas id="plot" role="img" aria-label="Histogram of two-muon invariant mass. Exact counts appear in the interval selector and data table."></canvas><p id="caption" class="note"></p>
+<section id="explore" tabindex="-1" aria-labelledby="interval-title">
+<h2 id="interval-title">The J/ψ peak</h2><p id="hint"></p>
+<figure>
+<p class="axis" id="vertical">↑ Number of muon pairs in each mass interval</p>
+<p class="legend"><span id="legend-opposite">Opposite charges (+ −)</span><span id="legend-same">Matching charges (+ + or − −)</span></p>
+<canvas id="plot" role="img" aria-label="Muon pair mass histogram. Use the interval selector below to inspect any bar or open the data table." aria-describedby="vertical horizontal caption"></canvas>
+<figcaption class="axis" id="horizontal">Pair mass (GeV/c²) →</figcaption>
+</figure>
+<p id="caption" class="note"></p>
+<div class="inspect">
+<label for="bin">Tap a bar or choose an interval</label>
+<div class="step"><button id="prev" aria-label="Previous mass interval">←</button><select id="bin"></select><button id="next" aria-label="Next mass interval">→</button></div>
+<div aria-live="polite" aria-atomic="true"><p class="finding" id="result"></p><p id="context"></p></div>
+<a id="link" href="?view=psi">Link to this chart and interval</a> · <a href="#discoveries">Try another peak ↑</a>
+</div>
+<h3>Change the comparison</h3>
+<div class="controls"><label>Mass range<select id="window"></select></label><label>Interval width<select id="width"></select></label><label>Which pairs?<select id="charge"></select></label><label>Bar height<select id="scale"></select></label></div>
+<p class="note">Wider intervals combine more pairs and can hide small peaks. The last interval stops at the edge of the chart. Each interval includes its lower limit and excludes its upper limit.</p>
 <details><summary>Read the histogram as a table</summary><div class="table" id="rows"></div></details></section>
-<section><h2>Reading the peak</h2><p>Two oppositely charged muons can be decay products of the same particle. The J/ψ appears as an excess around 3.1 GeV/c². Same-charge pairs give a comparison distribution. CERN selected these events for outreach, so their proportions depend on how the sample was assembled.</p><p class="sources"><a href="https://opendata.cern.ch/record/303" id="paper">CMS dataset and licence ↗</a><a href="https://opendata.cern.ch/record/303/files/dimuon.csv" id="raw">Original CSV ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=masspeaks" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<section><h2>How can two muons reveal another particle?</h2>
+<div class="grid">
+<div><h3>Across the chart</h3><p>Scientists combine the energy and motion of the two muons to calculate their “invariant mass”. If one particle broke apart into just those two muons, this estimates its mass. GeV/c² is a unit of mass. A proton weighs about 0.94 in these units.</p></div>
+<div><h3>Up the chart</h3><p>Each collision contributes one pair. A tall bar means many pairs landed in the same mass interval. When neighbouring bars are shorter, the peak can be a clue that the same kind of particle appeared again and again.</p></div>
+<div><h3>Why compare charges?</h3><p>The particles featured here have zero electric charge. When one decays into two muons, one must be positive and one negative. Matching charges give a useful comparison. Unrelated muons can also have opposite charges, so a peak alone cannot tell us which individual pairs came from a decay.</p></div>
+</div>
+<p>The CMS experiment selected these events for teaching. Their proportions depend on that selection. The release covers masses from 2 to 110 GeV/c².</p><p class="meta" id="meta"></p><p class="sources"><a href="https://opendata.cern.ch/record/303" id="paper">CMS dataset and licence ↗</a><a href="https://opendata.cern.ch/record/303/files/dimuon.csv" id="raw">Original CSV ↗</a></p></section></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · <a href="./data/edition.json" download>Download this edition (.json)</a> <a href="https://coolcode.ca/report/?tool=masspeaks" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

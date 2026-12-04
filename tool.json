@@ -1,12 +1,15 @@
 {
   "id": "masspeaks",
   "title": "Mass Peaks",
-  "description": "Find particle peaks by comparing pairs of muons with opposite and matching charges.",
+  "description": "Spot short-lived particles in 100,000 CERN collisions. Explore the J/ψ, Upsilon and Z peaks by comparing the masses of muon pairs.",
   "category": "explorers",
   "tags": [
     "CERN",
     "particle physics",
-    "muons"
+    "muons",
+    "CMS",
+    "invariant mass",
+    "histogram"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/masspeaks/",
